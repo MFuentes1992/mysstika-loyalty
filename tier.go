@@ -10,14 +10,14 @@ type tierGroup struct {
 	Name     string
 }
 
-// tierGroups is ascending by MinCycle and starts at FirstCycle. The names are
-// temporary (LOY-06). The tier is computed on read and never stored in
-// DynamoDB, but Google objects store the rendered name, so renaming a tier
-// means re-patching them.
+// tierGroups is ascending by MinCycle and starts at FirstCycle. The tier
+// is computed on read and never stored in DynamoDB, but Google objects store
+// the rendered name, so renaming a tier or moving a MinCycle means re-patching
+// them.
 var tierGroups = []tierGroup{
-	{MinCycle: 1, Name: "Nivel 1"},
-	{MinCycle: 2, Name: "Nivel 2"},
-	{MinCycle: 4, Name: "Nivel 3"},
+	{MinCycle: 1, Name: "Insider"},
+	{MinCycle: 2, Name: "VIM"},
+	{MinCycle: 5, Name: "Ad Astra"},
 }
 
 // TierFor returns the tier name for a cycle. Cycles below FirstCycle (a legacy

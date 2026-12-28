@@ -4,12 +4,12 @@ import "testing"
 
 func TestTierFor(t *testing.T) {
 	cases := map[int]string{
-		0:  "Nivel 1", // absent currentCycle on legacy passes
-		1:  "Nivel 1",
-		2:  "Nivel 2",
-		3:  "Nivel 2",
-		4:  "Nivel 3",
-		57: "Nivel 3",
+		0:  "Insider", // absent currentCycle on legacy passes
+		1:  "Insider",
+		2:  "VIM",
+		4:  "VIM",
+		5:  "Ad Astra",
+		57: "Ad Astra",
 	}
 	for cycle, want := range cases {
 		if got := TierFor(cycle); got != want {

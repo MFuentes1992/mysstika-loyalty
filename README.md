@@ -2,13 +2,13 @@
 
 Program rules for Mysstika Rewards, shared by the `mysstika-rewards` Lambdas so every service computes the same numbers.
 
-- `TierFor(cycle)`: the tier name for a cycle (cycle 1 → Nivel 1, 2–3 → Nivel 2, 4+ → Nivel 3; names are temporary).
+- `TierFor(cycle)`: the tier name for a cycle (cycles 0–1 → Insider, 2–4 → VIM, 5+ → Ad Astra; 0 is a legacy pass with no cycle stored).
 - `segments.Build(customers, now)`: the 8 marketing segments, a port of `customers.sh segments` that must stay output-compatible with it. `segments/testdata/gen-golden.sh` regenerates the golden file with the original jq filter.
 
 ```go
 import "github.com/MFuentes1992/mysstika-loyalty"
 
-loyalty.TierFor(loyalty.FirstCycle) // "Nivel 1"
+loyalty.TierFor(loyalty.FirstCycle) // "Insider"
 ```
 
 ## intake
