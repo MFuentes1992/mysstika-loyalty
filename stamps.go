@@ -12,9 +12,9 @@ func CycleFor(totalStamps int) int {
 	return (totalStamps-1)/StampsPerCard + FirstCycle
 }
 
-// CardStamps returns the stamps shown on the current card for a lifetime
+// NormalizeStamps returns the stamps shown on the current card for a lifetime
 // total, 0 to StampsPerCard: 10 is a full card, 11 is 1.
-func CardStamps(totalStamps int) int {
+func NormalizeStamps(totalStamps int) int {
 	if totalStamps <= 0 {
 		return 0
 	}

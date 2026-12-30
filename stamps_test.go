@@ -2,7 +2,7 @@ package loyalty
 
 import "testing"
 
-func TestCycleAndCardStamps(t *testing.T) {
+func TestCycleForAndNormalizeStamps(t *testing.T) {
 	cases := []struct {
 		total, cycle, card int
 	}{
@@ -21,8 +21,8 @@ func TestCycleAndCardStamps(t *testing.T) {
 		if got := CycleFor(c.total); got != c.cycle {
 			t.Errorf("CycleFor(%d) = %d, want %d", c.total, got, c.cycle)
 		}
-		if got := CardStamps(c.total); got != c.card {
-			t.Errorf("CardStamps(%d) = %d, want %d", c.total, got, c.card)
+		if got := NormalizeStamps(c.total); got != c.card {
+			t.Errorf("NormalizeStamps(%d) = %d, want %d", c.total, got, c.card)
 		}
 	}
 }

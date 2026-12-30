@@ -3,7 +3,7 @@
 Program rules for Mysstika Rewards, shared by the `mysstika-rewards` Lambdas so every service computes the same numbers.
 
 - `TierFor(cycle)`: the tier name for a cycle (cycles 0–1 → Insider, 2–4 → VIM, 5+ → Ad Astra; 0 is a legacy pass with no cycle stored).
-- `CycleFor(totalStamps)` / `CardStamps(totalStamps)`: the cycle and the stamps on the current card for a lifetime total (10 → cycle 1, 10 stamps; 11 → cycle 2, 1 stamp).
+- `CycleFor(totalStamps)` / `NormalizeStamps(totalStamps)`: the cycle and the stamps on the current card for a lifetime total (10 → cycle 1, 10 stamps; 11 → cycle 2, 1 stamp).
 - `segments.Build(customers, now)`: the 8 marketing segments, a port of `customers.sh segments` that must stay output-compatible with it. `segments/testdata/gen-golden.sh` regenerates the golden file with the original jq filter.
 
 ```go
