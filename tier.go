@@ -2,6 +2,10 @@
 // Lambdas, so each service renders the same tier for the same cycle.
 package loyalty
 
+import (
+	"fmt"
+)
+
 // FirstCycle is the cycle every customer starts in.
 const FirstCycle = 1
 
@@ -27,6 +31,23 @@ func TierFor(cycle int) string {
 	for _, g := range tierGroups {
 		if cycle >= g.MinCycle {
 			name = g.Name
+		}
+	}
+	return name
+}
+
+func TierWithSubCycle(cycle int) string {
+	name := tierGroups[0].Name
+	for i, g := range tierGroups {
+		if cycle >= g.MinCycle {
+			prevTier := i - 1
+			if prevTier < 0 {
+				name = g.Name
+			} else if cycle-tierGroups[prevTier].MinCycle >= 1 {
+				name = fmt.Sprintf("%s - %d", g.Name, cycle-g.MinCycle+1)
+			} else {
+				name = g.Name
+			}
 		}
 	}
 	return name
